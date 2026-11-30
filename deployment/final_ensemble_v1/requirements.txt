@@ -1,0 +1,13 @@
+# Disaster Response Classifier - Inference Dependencies
+
+# Install a PyTorch build suitable for your machine:
+# CPU or CUDA: https://pytorch.org/get-started/locally/
+torch>=2.2,<3
+
+# Verified inference dependencies
+transformers==5.22.1
+tokenizers==0.23.3
+safetensors==0.8.0
+emoji==0.6.0
+sentencepiece==0.2.2
+numpy>=1.26,<3

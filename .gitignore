@@ -27,3 +27,7 @@ __pycache__/
 
 # Generated preprocessing artifacts
 artifacts/
+
+# Disaster Response Classifier deployment artifacts
+deployment/final_ensemble_v1/models/*/model.safetensors
+deployment/final_ensemble_v1.zip

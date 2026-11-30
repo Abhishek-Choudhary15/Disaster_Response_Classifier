@@ -1,0 +1,73 @@
+{
+    "project": "Disaster Response Classifier",
+    "deployment_version": "final_ensemble_v1",
+    "verification_date": "2026-11-30T06:15:13.488731+00:00",
+    "deployment_options": {
+        "original_bertweet": {
+            "status": "smoke_test_passed",
+            "parameters": 134907658,
+            "sample_prediction": {
+                "predicted_class_id": 6,
+                "predicted_label": "other_relevant_information",
+                "confidence": 0.913029
+            },
+            "hum_aid_validation": {
+                "accuracy": 0.783267,
+                "macro_f1": 0.7619022,
+                "weighted_f1": 0.7797135
+            },
+            "hum_aid_test": {
+                "accuracy": 0.7922823,
+                "macro_f1": 0.7726345,
+                "weighted_f1": 0.7882304,
+                "samples": 15160,
+                "status": "previously_evaluated"
+            }
+        },
+        "three_model_ensemble": {
+            "status": "smoke_test_passed",
+            "parameters_total": 394468638,
+            "weights": {
+                "original_bertweet": 0.51,
+                "b8_bertweet": 0.08,
+                "b11_cardiff_roberta": 0.41
+            },
+            "sample_prediction": {
+                "predicted_class_id": 6,
+                "predicted_label": "other_relevant_information",
+                "confidence": 0.541165
+            },
+            "hum_aid_validation": {
+                "accuracy": 0.788528,
+                "macro_f1": 0.768351,
+                "weighted_f1": 0.785036,
+                "samples": 7793
+            },
+            "hum_aid_test": {
+                "status": "not_evaluated"
+            }
+        }
+    },
+    "environment": {
+        "pytorch": "2.14.1+cpu",
+        "transformers": "5.22.1",
+        "emoji": "0.6.0",
+        "device": "cpu"
+    },
+    "verification": {
+        "bertweet_tokenizer": "passed",
+        "cardiff_tokenizer": "passed",
+        "label_mapping": "passed",
+        "original_model_loading": "passed",
+        "original_prediction": "passed",
+        "ensemble_model_loading": "passed",
+        "ensemble_prediction": "passed",
+        "full_ensemble_test_evaluation": "pending"
+    },
+    "important_notes": [
+        "Smoke tests verify execution, not predictive accuracy.",
+        "Ensemble validation metrics must not be represented as test metrics.",
+        "Original BERTweet test metrics belong only to the standalone model.",
+        "CrisisLex evaluation was preliminary and used a different two-model blend."
+    ]
+}

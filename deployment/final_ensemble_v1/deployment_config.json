@@ -1,0 +1,55 @@
+{
+    "version": "final_ensemble_v1",
+    "project": "Disaster Response Classifier",
+    "description": "Three-model weighted probability ensemble for ten-class disaster-response message classification.",
+    "ensemble": {
+        "method": "weighted_probability_average",
+        "max_length": 128,
+        "num_classes": 10,
+        "models": {
+            "original_bertweet": {
+                "architecture": "vinai/bertweet-base",
+                "weight": 0.51,
+                "model_path": "models/original_bertweet",
+                "tokenizer_path": "tokenizers/bertweet"
+            },
+            "b8_bertweet": {
+                "architecture": "vinai/bertweet-base",
+                "weight": 0.08,
+                "model_path": "models/b8_bertweet",
+                "tokenizer_path": "tokenizers/bertweet"
+            },
+            "b11_cardiff_roberta": {
+                "architecture": "cardiffnlp/twitter-roberta-base",
+                "weight": 0.41,
+                "model_path": "models/b11_cardiff_roberta",
+                "tokenizer_path": "tokenizers/cardiff_roberta"
+            }
+        }
+    },
+    "labels_path": "labels/label_mapping.json",
+    "preprocessing": {
+        "original_bertweet": {
+            "status": "must_match_original_training_pipeline",
+            "implementation": "pending_source_code_audit"
+        },
+        "b8_bertweet": {
+            "status": "same_as_original_bertweet",
+            "implementation": "pending_source_code_audit"
+        },
+        "b11_cardiff_roberta": {
+            "mention_pattern": "@[A-Za-z0-9_]+",
+            "mention_replacement": "@user",
+            "url_pattern": "https?://\\S+|www\\.\\S+",
+            "url_replacement": "http"
+        }
+    },
+    "validation_metrics": {
+        "accuracy": 0.788528,
+        "macro_f1": 0.768351,
+        "weighted_f1": 0.785036,
+        "samples": 7793
+    },
+    "selection_criterion": "validation_macro_f1",
+    "test_set_policy": "Final ensemble test performance has not been measured. Do not interpret original-model test metrics as ensemble metrics."
+}
